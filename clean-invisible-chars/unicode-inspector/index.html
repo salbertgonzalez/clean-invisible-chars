@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unicode Inspector: See Hidden Characters and Code Points</title>
+<meta name="description" content="See every character in your text with its Unicode code point and name. Invisible characters, odd spaces and control characters are highlighted. Free, private.">
+<link rel="canonical" href="https://cleaninvisiblechars.com/unicode-inspector/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://cleaninvisiblechars.com/unicode-inspector/">
+<meta property="og:title" content="Unicode Inspector: See Hidden Characters and Code Points"><meta property="og:description" content="See every character in your text with its Unicode code point and name. Invisible characters, odd spaces and control characters are highlighted. Free, private.">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Unicode inspector: see every character", "url": "https://cleaninvisiblechars.com/unicode-inspector/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "dateModified": "2026-12-18"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many characters can I inspect?", "acceptedAnswer": {"@type": "Answer", "text": "Up to 2,000 at a time, so the page stays fast. For longer text, inspect the part that fails."}}, {"@type": "Question", "name": "What is a code point?", "acceptedAnswer": {"@type": "Answer", "text": "It is the number Unicode gives each character, written as U+ followed by hexadecimal digits. For example, U+200B is the zero-width space."}}, {"@type": "Question", "name": "Is my text uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser."}}]}]</script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="/">CleanInvisibleChars</a><a class="nav" href="/">Invisible characters</a><a class="nav" href="/remove-em-dashes/">Em dashes &amp; smart quotes</a><a class="nav" href="/remove-emojis/">Remove emojis</a><a class="nav" href="/unicode-inspector/" aria-current="page">Unicode inspector</a></div></header>
+<main>
+<h1>Unicode inspector: see every character</h1>
+<p class="lead">Paste text to see it character by character, with each code point. Invisible and unusual characters are highlighted so you can find exactly where they are.</p>
+<script src="/assets/textclean.js"></script>
+
+<div class="tool">
+  <label for="in">Your text</label><textarea id="in" class="short" spellcheck="false" placeholder="Paste text to see every character, including invisible ones."></textarea>
+  <div class="row"><button id="example" class="btn ghost">Load an example</button></div>
+  <p id="status" class="status" role="status"></p>
+  <div id="grid" class="chars"></div>
+</div>
+<script>
+(function(){
+  var T=window.TextClean, inp=document.getElementById('in'), grid=document.getElementById('grid'), st=document.getElementById('status');
+  function esc(c){return c.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  function run(){ var rows=T.inspect(inp.value,2000), bad=rows.filter(function(r){return r.flag==='invisible'||r.flag==='control'||r.flag==='space';}).length;
+    st.textContent=rows.length?(rows.length+' characters, '+bad+' hidden or unusual (highlighted).'):'';
+    grid.innerHTML=rows.map(function(r){var shown=(r.flag==='invisible'||r.flag==='control')?'·':(r.char===' '?'␠':r.char==='\n'?'↵':r.char==='\t'?'⇥':esc(r.char));
+      return '<div class="c '+r.flag+'" title="'+r.code+(r.name?' '+r.name:'')+'"><b>'+shown+'</b><small>'+r.code.slice(2)+'</small></div>';}).join(''); }
+  inp.addEventListener('input',run);
+  document.getElementById('example').addEventListener('click',function(){inp.value='Hi\u200b there\u00a0\u2014 caf\u00e9 \ud83d\udc4b\ufeff'; run();});
+})();
+</script>
+
+<article>
+
+<h2>How to read the result</h2>
+<ul>
+<li><strong>Red</strong>: invisible characters, such as zero-width spaces or byte order marks</li>
+<li><strong>Orange</strong>: unusual spaces, such as the non-breaking space</li>
+<li><strong>Grey</strong>: control characters</li>
+<li><strong>Blue</strong>: other non-ASCII characters, such as accented letters or emoji, which are usually fine</li>
+</ul>
+<p>Hover over a character to see its code and name. Once you know what is in your text, you can <a href="/">remove the invisible characters</a> in one click.</p>
+<h2>Why two strings that look identical don't match</h2>
+<p>If a search, a comparison or a spreadsheet lookup fails on text that looks the same, one of the strings almost always contains a character you cannot see: a no-break space instead of a space, a zero-width space, or a letter from another alphabet that looks like a Latin one. The inspector shows the difference.</p>
+
+<h2>Frequently asked questions</h2>
+<details><summary>How many characters can I inspect?</summary><p>Up to 2,000 at a time, so the page stays fast. For longer text, inspect the part that fails.</p></details><details><summary>What is a code point?</summary><p>It is the number Unicode gives each character, written as U+ followed by hexadecimal digits. For example, U+200B is the zero-width space.</p></details><details><summary>Is my text uploaded?</summary><p>No. Everything runs in your browser.</p></details>
+</article>
+<section class="more"><strong>More free text tools</strong><ul><li><a href="/">Invisible characters</a></li><li><a href="/remove-em-dashes/">Em dashes &amp; smart quotes</a></li><li><a href="/remove-emojis/">Remove emojis</a></li><li><a href="https://pdftextcleaner.com/">Fix broken PDF line breaks</a></li></ul></section>
+</main>
+<footer>Free text tools that run in your browser. Last updated 2026-12-18. Your text is never uploaded.</footer>
+</body>
+</html>

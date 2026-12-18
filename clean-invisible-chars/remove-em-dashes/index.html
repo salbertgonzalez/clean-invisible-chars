@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remove Em Dashes &amp; Smart Quotes from Text (AI Text Cleaner)</title>
+<meta name="description" content="Replace em dashes, curly quotes, ellipses and typographic bullets with plain punctuation. Useful for text written with ChatGPT or other AI tools. Free and private.">
+<link rel="canonical" href="https://cleaninvisiblechars.com/remove-em-dashes/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://cleaninvisiblechars.com/remove-em-dashes/">
+<meta property="og:title" content="Remove Em Dashes &amp; Smart Quotes from Text (AI Text Cleaner)"><meta property="og:description" content="Replace em dashes, curly quotes, ellipses and typographic bullets with plain punctuation. Useful for text written with ChatGPT or other AI tools. Free and private.">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Remove em dashes and smart quotes", "url": "https://cleaninvisiblechars.com/remove-em-dashes/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "dateModified": "2026-12-18"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does removing em dashes make text undetectable as AI?", "acceptedAnswer": {"@type": "Answer", "text": "No. Punctuation is a small style detail. This tool changes characters, not wording, and it does not claim to hide anything."}}, {"@type": "Question", "name": "What is the difference between an em dash and an en dash?", "acceptedAnswer": {"@type": "Answer", "text": "The em dash (—) is the long dash used to break a sentence. The en dash (–) is shorter and is used for ranges such as 2019–2024. The tool turns both into simpler characters."}}, {"@type": "Question", "name": "Is my text uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser."}}]}]</script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="/">CleanInvisibleChars</a><a class="nav" href="/">Invisible characters</a><a class="nav" href="/remove-em-dashes/" aria-current="page">Em dashes &amp; smart quotes</a><a class="nav" href="/remove-emojis/">Remove emojis</a><a class="nav" href="/unicode-inspector/">Unicode inspector</a></div></header>
+<main>
+<h1>Remove em dashes and smart quotes</h1>
+<p class="lead">Turn typographic punctuation into plain keyboard characters: em dashes, curly quotes, the ellipsis character and bullets. It also removes hidden characters.</p>
+<script src="/assets/textclean.js"></script>
+
+<div class="tool">
+  <div class="opts">
+    <label>Replace an em dash (—) with
+      <select id="o-dash"><option value=", ">a comma</option><option value=" - ">a spaced hyphen</option><option value=". ">a full stop</option><option value=" ">a space</option></select>
+    </label>
+  </div>
+  <div class="cols">
+    <div><label for="in">Your text</label><textarea id="in" placeholder="Paste text with em dashes, curly quotes or ellipses."></textarea></div>
+    <div><label for="out">Plain-punctuation text</label><textarea id="out" readonly></textarea></div>
+  </div>
+  <div class="row"><button id="copy" class="btn">Copy text</button><button id="example" class="btn ghost">Load an example</button></div>
+  <p id="status" class="status" role="status"></p>
+</div>
+<script>
+(function(){
+  var T=window.TextClean, inp=document.getElementById('in'), out=document.getElementById('out'), st=document.getElementById('status'), sel=document.getElementById('o-dash');
+  function run(){ var s=inp.value; if(!s){out.value='';st.textContent='';return;}
+    var a=T.normalizePunctuation(s,{emDash:sel.value}), b=T.clean(a.text); out.value=b.text;
+    st.textContent=(a.replaced+b.removed)?('Replaced '+a.replaced+' typographic mark(s) and removed '+b.removed+' hidden character(s).'):'Nothing to replace.'; }
+  inp.addEventListener('input',run); sel.addEventListener('change',run);
+  document.getElementById('example').addEventListener('click',function(){
+    inp.value='It\u2019s not just a tool \u2014 it\u2019s a \u201cgame changer\u201d\u2026 Read pages 3\u20135.'; run();});
+  document.getElementById('copy').addEventListener('click',function(){ if(!out.value)return;
+    navigator.clipboard.writeText(out.value).then(function(){var b=document.getElementById('copy');b.textContent='Copied ✓';setTimeout(function(){b.textContent='Copy text';},1500);});});
+})();
+</script>
+
+<article>
+
+<h2>Why people remove em dashes from AI text</h2>
+<p>Text generated with AI chat tools often uses em dashes (—), curly quotes and the single ellipsis character. Many people prefer plain punctuation for emails, forms, code comments and plain-text systems, and some simply want the text to match their own writing style.</p>
+<h2>What gets replaced</h2>
+<ul>
+<li>Em dash (—): replaced with a comma, a spaced hyphen, a full stop or a space, as you choose</li>
+<li>En dash (–): replaced with a hyphen, so ranges like 3–5 become 3-5</li>
+<li>Curly quotes (‘ ’ “ ”): replaced with straight quotes (' and ")</li>
+<li>Ellipsis character (…): replaced with three full stops</li>
+<li>Typographic bullets (•): replaced with a hyphen</li>
+</ul>
+<p>Hidden characters such as zero-width spaces are removed at the same time. Read the result before using it: replacing an em dash with a comma is right most of the time, but not always.</p>
+
+<h2>Frequently asked questions</h2>
+<details><summary>Does removing em dashes make text undetectable as AI?</summary><p>No. Punctuation is a small style detail. This tool changes characters, not wording, and it does not claim to hide anything.</p></details><details><summary>What is the difference between an em dash and an en dash?</summary><p>The em dash (—) is the long dash used to break a sentence. The en dash (–) is shorter and is used for ranges such as 2019–2024. The tool turns both into simpler characters.</p></details><details><summary>Is my text uploaded?</summary><p>No. Everything runs in your browser.</p></details>
+</article>
+<section class="more"><strong>More free text tools</strong><ul><li><a href="/">Invisible characters</a></li><li><a href="/remove-emojis/">Remove emojis</a></li><li><a href="/unicode-inspector/">Unicode inspector</a></li><li><a href="https://pdftextcleaner.com/">Fix broken PDF line breaks</a></li></ul></section>
+</main>
+<footer>Free text tools that run in your browser. Last updated 2026-12-18. Your text is never uploaded.</footer>
+</body>
+</html>
